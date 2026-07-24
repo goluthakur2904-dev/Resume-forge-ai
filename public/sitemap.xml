@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-DOMAIN.com/</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/#builder</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/#ai-tools</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/#guides</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/#about</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/#privacy</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/#terms</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/#builder</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/#ai-tools</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/#guides</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/#about</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/#contact</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/#privacy</loc></url>
+  <url><loc>https://resume-forge-29.netlify.app/#terms</loc></url>
 </urlset>
