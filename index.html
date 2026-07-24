@@ -22,12 +22,13 @@
   </script>
 </head>
 <body>
-  <form name="resume-forge-contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="text" name="name" />
+  <form name="resume-forge-contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="resume-forge-contact" />
+    <input name="bot-field" />
+    <input name="name" />
     <input type="email" name="email" />
-    <input type="text" name="subject" />
+    <input name="subject" />
     <textarea name="message"></textarea>
-    <input type="checkbox" name="consent" />
   </form>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>

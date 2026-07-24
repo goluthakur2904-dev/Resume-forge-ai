@@ -84,77 +84,44 @@ function About() {
 }
 
 function Contact() {
-  const [status, setStatus] = useState("idle");
-
-  const encode = (data) =>
-    Object.keys(data)
-      .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
-      .join("&");
-
-  async function handleSubmit(event) {
-    event.preventDefault();
+  const [status,setStatus]=useState("idle");
+  const handleSubmit=async(e)=>{
+    e.preventDefault();
     setStatus("sending");
-    const form = event.currentTarget;
-    const formData = Object.fromEntries(new FormData(form).entries());
-
-    try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encode({ "form-name": "resume-forge-contact", ...formData }),
-      });
-
-      if (!response.ok) throw new Error("Submission failed");
+    const form=e.currentTarget;
+    try{
+      const body=new URLSearchParams(new FormData(form)).toString();
+      const response=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
+      if(!response.ok) throw new Error("Submission failed");
       form.reset();
       setStatus("success");
-    } catch {
+    }catch{
       setStatus("error");
     }
-  }
-
-  return <main className="content-page container contact-page">
-    <SectionTitle eyebrow="Contact Resume-Forge" title="How can we help?" text="Report a problem, share feedback or ask a question about the resume builder. We read every genuine message."/>
-
+  };
+  return <main className="content-page container">
+    <SectionTitle eyebrow="Contact Resume-Forge" title="Send us a message" text="Questions, feedback or partnership ideas? Use the form below and we will reply by email."/>
     <div className="contact-layout">
-      <section className="contact-form-card">
-        <div className="contact-card-head">
-          <span>Send a message</span>
-          <h2>Tell us what you need</h2>
-          <p>Please include enough detail so we can understand the issue clearly.</p>
+      <article className="contact-card">
+        <h2>Contact details</h2>
+        <p>Email us directly or use the secure contact form.</p>
+        <a className="contact-email" href="mailto:nextWebStudio.29@gmail.com">nextWebStudio.29@gmail.com</a>
+        <div className="contact-note"><strong>Response time</strong><span>Usually within 1–2 business days.</span></div>
+      </article>
+      <form className="contact-form" name="resume-forge-contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={handleSubmit}>
+        <input type="hidden" name="form-name" value="resume-forge-contact"/>
+        <p className="hidden-field"><label>Do not fill this out: <input name="bot-field"/></label></p>
+        <div className="grid two">
+          <label className="field"><span>Name</span><input name="name" required placeholder="Your name"/></label>
+          <label className="field"><span>Email</span><input type="email" name="email" required placeholder="you@example.com"/></label>
         </div>
-
-        <form name="resume-forge-contact" method="POST" data-netlify="true" onSubmit={handleSubmit}>
-          <input type="hidden" name="form-name" value="resume-forge-contact"/>
-          <div className="grid two">
-            <label className="field"><span>Your name</span><input name="name" type="text" autoComplete="name" placeholder="Enter your name" required/></label>
-            <label className="field"><span>Email address</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" required/></label>
-          </div>
-          <label className="field"><span>Subject</span><select name="subject" defaultValue="" required><option value="" disabled>Select a topic</option><option>Technical issue</option><option>Resume builder feedback</option><option>Privacy question</option><option>Advertising or partnership</option><option>Other</option></select></label>
-          <label className="field"><span>Message</span><textarea name="message" rows="7" minLength="20" placeholder="Describe your question or issue..." required/></label>
-          <label className="consent-check"><input type="checkbox" name="consent" required/><span>I agree that my details may be used only to respond to this message.</span></label>
-          <button className="btn primary contact-submit" type="submit" disabled={status==="sending"}>{status==="sending"?"Sending...":"Send Message"}</button>
-          {status==="success" && <p className="form-notice success" role="status">Thank you. Your message has been submitted successfully.</p>}
-          {status==="error" && <p className="form-notice error" role="alert">The message could not be sent. Please check your connection and try again.</p>}
-        </form>
-      </section>
-
-      <aside className="contact-side">
-        <article className="contact-info-card"><span className="contact-icon">?</span><div><h3>Product support</h3><p>Use the form for builder errors, PDF issues or questions about the AI tools.</p></div></article>
-        <article className="contact-info-card"><span className="contact-icon">✦</span><div><h3>Feedback and ideas</h3><p>Tell us which feature, template or guide would make Resume-Forge more useful.</p></div></article>
-        <article className="contact-info-card"><span className="contact-icon">⌁</span><div><h3>Privacy questions</h3><p>Resume data remains in your browser. Contact us for questions about website forms, cookies or advertising.</p></div></article>
-        <div className="response-note"><strong>Typical response time</strong><p>We aim to review genuine messages within 2–3 business days.</p></div>
-      </aside>
+        <label className="field"><span>Subject</span><input name="subject" required placeholder="How can we help?"/></label>
+        <label className="field"><span>Message</span><textarea name="message" rows="7" required placeholder="Write your message here..."/></label>
+        <button className="btn primary" type="submit" disabled={status==="sending"}>{status==="sending"?"Sending...":"Send Message"}</button>
+        {status==="success"&&<p className="form-success">Message sent successfully.</p>}
+        {status==="error"&&<p className="form-error">Message could not be sent. Please email us directly.</p>}
+      </form>
     </div>
-
-    <section className="contact-faq">
-      <div><span className="eyebrow">Before you message</span><h2>Frequently asked questions</h2></div>
-      <div className="faq-grid">
-        <article><h3>Is Resume-Forge free?</h3><p>Yes. The current resume builder, local smart tools and browser PDF export are free to use.</p></article>
-        <article><h3>Where is my resume stored?</h3><p>Your resume content is saved locally in your browser and is not sent through this contact form.</p></article>
-        <article><h3>Can you guarantee a job?</h3><p>No. Resume-Forge helps with writing and formatting, but interviews and job offers depend on the employer.</p></article>
-        <article><h3>Should I send private documents?</h3><p>No. Do not include passwords, government IDs, financial details or complete confidential documents.</p></article>
-      </div>
-    </section>
   </main>
 }
 
